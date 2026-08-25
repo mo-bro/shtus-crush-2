@@ -576,8 +576,8 @@ export class Board {
   defuseCascades(cascade) {
     const runs = this.findRuns();
     if (!runs.length) return;
-    // gentle on the first echo, near-certain past three deep
-    const p = cascade === 1 ? 0.4 : cascade === 2 ? 0.65 : cascade === 3 ? 0.9 : 0.98;
+    // gentle on the first echoes, firm past three deep
+    const p = cascade === 1 ? 0.25 : cascade === 2 ? 0.45 : cascade === 3 ? 0.7 : 0.9;
     for (const r of runs) {
       const fresh = [];
       for (let i = 0; i < r.len; i++) {

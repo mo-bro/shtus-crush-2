@@ -227,13 +227,14 @@ export class GameScene {
   playClear(ph) {
     const dur = 0.3;
     sfx.pop(ph.cascade);
-    if (ph.cascade >= 3) {
+    if (ph.cascade >= 2) {
       const words = ['Yummy!', 'Delicious!', 'Amazing!', 'Geshmak!', 'Gevaldig!'];
       const keys = ['yummy', 'delicious', 'amazing', 'geshmak', 'gevaldig'];
-      const idx = Math.min(ph.cascade - 3, words.length - 1);
+      const idx = Math.min(ph.cascade - 2, words.length - 1);
       this.fx.floatText(this.canvas.width / 2, this.canvas.height * 0.3,
         words[idx], { size: 52, color: '#FFE81C', life: 1.1 });
-      sfx.voice(keys[idx]);
+      // double-chains cheer most of the time; deeper chains always
+      if (idx > 0 || Math.random() < 0.6) sfx.voice(keys[idx]);
     }
     for (const act of ph.activations || []) this.playActivation(act);
     for (const cl of ph.cleared) {

@@ -19,7 +19,7 @@ SFX = {
     'swap':     ('single quick soft airy whoosh swish, candy sliding, subtle, clean', 0.5),
     'bad':      ('single short rubbery cartoon boing, gentle wobble, soft, clean', 0.6),
     'special':  ('single short magical sparkle chime shimmer, bright fairy dust twinkle, clean', 1.0),
-    'stripe':   ('single fast rocket zip whoosh flying across, cartoon firework streak, clean', 1.0),
+    'stripe':   ('single gentle magical sweep, soft sparkling glide whoosh gliding across, smooth and pleasant, twinkly, no harshness, no impact, clean', 1.0),
     'wrap':     ('single deep soft candy explosion poof with sparkle tail, cartoon, clean', 1.0),
     'bomb':     ('big magical candy explosion with glittery chime burst, cartoon, satisfying, clean', 1.5),
     'goo':      ('single wet slime squish splat, thick gooey, cartoon, clean', 0.7),
@@ -61,8 +61,8 @@ def gen_sfx(name, prompt, secs):
 def gen_vo(name, text):
     data = post(f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128',
                 {'text': text, 'model_id': 'eleven_multilingual_v2',
-                 'voice_settings': {'stability': 0.25, 'similarity_boost': 0.75,
-                                    'style': 0.9, 'use_speaker_boost': True}})
+                 'voice_settings': {'stability': 0.55, 'similarity_boost': 0.85,
+                                    'style': 0.55, 'use_speaker_boost': True}})
     (OUT / f'{name}.mp3').write_bytes(data)
     print(f'vo  {name}: {len(data)//1024}KB  "{text}"')
 
