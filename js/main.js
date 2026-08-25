@@ -4,7 +4,7 @@ import { LEVELS } from './levels.js';
 import { loadSprites, img } from './sprites.js';
 import { GameScene } from './game.js';
 import { save } from './save.js';
-import { sfx, setMuted, isMuted, primeAudio } from './audio.js';
+import { sfx, setMuted, isMuted, primeAudio, loadAudio } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -231,6 +231,7 @@ function syncMuteButtons() {
 }
 
 async function boot() {
+  loadAudio(); // fetches clips in the background; synth covers any gaps
   await loadSprites((p) => { $('load-fill').style.width = Math.round(p * 100) + '%'; });
   $('title-bg').src = img('bgTitle').src;
   $('title-logo').src = img('logo').src;

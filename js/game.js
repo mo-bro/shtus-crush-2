@@ -227,12 +227,13 @@ export class GameScene {
   playClear(ph) {
     const dur = 0.3;
     sfx.pop(ph.cascade);
-    if (ph.cascade > 1) {
-      const words = ['Sweet!', 'Geshmak!', 'Amazing!', 'Wow!', 'Lechaim!'];
-      if (ph.cascade >= 3) {
-        this.fx.floatText(this.canvas.width / 2, this.canvas.height * 0.3,
-          words[Math.min(ph.cascade - 3, words.length - 1)], { size: 52, color: '#FFE81C', life: 1.1 });
-      }
+    if (ph.cascade >= 3) {
+      const words = ['Yummy!', 'Delicious!', 'Amazing!', 'Geshmak!', 'Gevaldig!'];
+      const keys = ['yummy', 'delicious', 'amazing', 'geshmak', 'gevaldig'];
+      const idx = Math.min(ph.cascade - 3, words.length - 1);
+      this.fx.floatText(this.canvas.width / 2, this.canvas.height * 0.3,
+        words[idx], { size: 52, color: '#FFE81C', life: 1.1 });
+      sfx.voice(keys[idx]);
     }
     for (const act of ph.activations || []) this.playActivation(act);
     for (const cl of ph.cleared) {
@@ -311,6 +312,7 @@ export class GameScene {
       }
       case 'tyhBurst': {
         sfx.tyh();
+        sfx.voice('tyh');
         this.fx.confetti(this.canvas.width, this.canvas.height, 50);
         this.fx.floatText(this.canvas.width / 2, this.canvas.height * 0.4, 'THANK YOU HASHEM!',
           { size: 44, color: '#FFE81C', life: 1.4 });
@@ -428,6 +430,7 @@ export class GameScene {
     this.over = true; // lock input; we drive the board directly
     const shots = Math.min(this.movesLeft, 7);
     this.fx.floatText(this.canvas.width / 2, this.canvas.height * 0.35, 'SWEET FINISH!', { size: 54, color: '#FFE81C', life: 1.5 });
+    sfx.voice('sweet');
     let fired = 0;
     const fireNext = () => {
       if (fired >= shots) { this.over = false; this.finish(true); return; }
