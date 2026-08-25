@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Shtus Crush 2 — a TYH candy factory adventure</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TITLE ============ -->
+  <section id="screen-title" class="screen">
+    <div class="bg-holder"><img id="title-bg" alt=""></div>
+    <div class="title-inner">
+      <img id="title-logo" alt="Shtus Crush">
+      <p class="title-sub">The SHTUS machines flooded the candy factory with nonsense.<br>Clear it away with sweetness!</p>
+      <button id="btn-play" class="big-btn">PLAY</button>
+      <p class="title-credit">A Thank You Hashem fan game &middot; inspired by the “No Shtus” music video<br>TYH Nation &amp; Avraham Fried</p>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section id="screen-map" class="screen hidden">
+    <div id="map-viewport">
+      <div id="map-world">
+        <img id="map-bg" alt="">
+        <div id="map-nodes"></div>
+      </div>
+    </div>
+    <header class="map-head">
+      <img class="map-logo" id="map-logo" alt="Shtus Crush">
+      <div class="map-stars">⭐ <span id="total-stars">0</span></div>
+      <button id="btn-mute-map" class="icon-btn" title="Sound">🔊</button>
+    </header>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" class="screen hidden">
+    <div class="bg-holder"><img id="game-bg" alt=""></div>
+    <div id="game-frame">
+      <header id="hud">
+        <div class="hud-box hud-goal-box">
+          <div id="hud-level" class="hud-label">LEVEL 1</div>
+          <div id="hud-goal-text" class="hud-goal-text"></div>
+          <div class="bar"><div id="goal-fill" class="bar-fill"></div></div>
+        </div>
+        <div class="hud-box hud-moves-box">
+          <div id="moves-num">30</div>
+          <div class="hud-label">MOVES</div>
+        </div>
+        <div class="hud-box hud-score-box">
+          <div id="hud-score">0</div>
+          <div class="bar star-bar">
+            <div id="score-fill" class="bar-fill gold"></div>
+            <span class="star-pin" style="left:33%">★</span>
+            <span class="star-pin" style="left:66%">★</span>
+            <span class="star-pin" style="left:97%">★</span>
+          </div>
+        </div>
+      </header>
+      <main id="stage">
+        <aside id="machine-panel" class="hidden">
+          <div id="machine-bubble">YOU'LL NEVER WIN</div>
+          <img id="machine-img" alt="SHTUS machine">
+          <div id="machine-name" class="hud-label">KVETCHY</div>
+        </aside>
+        <div id="board-wrap">
+          <canvas id="board"></canvas>
+        </div>
+      </main>
+      <footer id="game-foot">
+        <button id="btn-quit" class="icon-btn" title="Back to map">🗺️</button>
+        <button id="btn-tyh">
+          <div id="tyh-fill"></div>
+          <span id="tyh-text">THANK YOU HASHEM!</span>
+        </button>
+        <button id="btn-mute" class="icon-btn" title="Sound">🔊</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============ MODALS ============ -->
+  <div id="modal-shade" class="hidden">
+    <div id="modal">
+      <div id="modal-art"></div>
+      <h2 id="modal-title">Level 1</h2>
+      <div id="modal-stars" class="hidden"><span>☆</span><span>☆</span><span>☆</span></div>
+      <p id="modal-text"></p>
+      <div id="modal-machine" class="hidden">
+        <img id="modal-machine-img" alt="">
+        <div id="modal-machine-quote"></div>
+      </div>
+      <div id="modal-buttons"></div>
+    </div>
+  </div>
+
+  <!-- ============ LOADER ============ -->
+  <div id="loader">
+    <div class="loader-crown">👑</div>
+    <div class="loader-text">Warming up the taffy pullers…</div>
+    <div class="bar"><div id="load-fill" class="bar-fill gold"></div></div>
+  </div>
+
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
