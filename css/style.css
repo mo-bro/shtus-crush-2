@@ -141,12 +141,29 @@ html, body {
   align-self: flex-start;
   height: fit-content;
 }
-#map-bg { width: 100%; display: block; }
+#map-bg, #map-bg2 { width: 100%; display: block; }
+#map-bg2 { transform: scaleX(-1); } /* mirrored second episode stretch */
 #map-nodes { position: absolute; inset: 0; }
+
+#map-divider {
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  transform: translateY(-50%);
+  padding: clamp(10px, 2.2vmin, 20px) 0;
+  background: linear-gradient(180deg, transparent, rgba(14, 22, 51, 0.88) 28%, rgba(14, 22, 51, 0.88) 72%, transparent);
+  text-align: center;
+  font-family: "Lilita One", "Baloo 2", sans-serif;
+  font-size: clamp(14px, 2.6vmin, 24px);
+  letter-spacing: 4px;
+  color: var(--yellow);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  z-index: 1;
+  pointer-events: none;
+}
 
 .map-node {
   position: absolute;
-  width: 9.5%;
+  width: 9%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
@@ -444,6 +461,7 @@ html, body {
 
 /* ---------- responsive ---------- */
 @media (max-width: 700px) {
+  .map-node { width: 7.5%; font-size: clamp(13px, 2.2vmin, 18px); }
   #stage { flex-direction: column; gap: 4px; }
   #machine-panel { flex-direction: row; width: auto; max-width: 96vw; gap: 10px; }
   #machine-panel img { width: 64px; }

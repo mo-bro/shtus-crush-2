@@ -8,6 +8,20 @@ function rect(x0, y0, x1, y1, layers = 1) {
   return out;
 }
 
+/* String-art board shapes: '#' cell, '.' hole, 'g'/'G' goo 1/2 layers,
+   'j'/'J' junk 1/2 hp. Returns {cols, rows, holes, goo, junk}. */
+function shape(rows) {
+  const holes = [], goo = [], junk = [];
+  rows.forEach((r, y) => [...r].forEach((ch, x) => {
+    if (ch === '.') holes.push([x, y]);
+    else if (ch === 'g') goo.push([x, y, 1]);
+    else if (ch === 'G') goo.push([x, y, 2]);
+    else if (ch === 'j') junk.push([x, y, 1]);
+    else if (ch === 'J') junk.push([x, y, 2]);
+  }));
+  return { cols: rows[0].length, rows: rows.length, holes, goo, junk };
+}
+
 export const MACHINES = [
   { name: 'Kvetchy', quote: "YOU'LL NEVER WIN", flip: 'HASHEM LOVES YOU!' },
   { name: 'Grumbles', quote: 'YOU MAKE NO DIFFERENCE', flip: 'YOU LIGHT UP THE WORLD!' },
@@ -116,6 +130,154 @@ export const LEVELS = [
     junk: [[0, 0, 2], [8, 0, 2], [0, 8, 2], [8, 8, 2]],
     stars: [9600, 16200, 24000],
     intro: "Fizzle's the biggest kvetcher of all. Fill the factory with sweetness and shut the shtus down for good!",
+  },
+  { // 16 — diamond board
+    id: 16, name: 'Diamond District', colors: 5, moves: 28,
+    ...shape([
+      '....#....',
+      '...###...',
+      '..#####..',
+      '.#######.',
+      '#########',
+      '.#######.',
+      '..#####..',
+      '...###...',
+      '....#....',
+    ]),
+    goal: { type: 'score', score: 7500 }, stars: [7500, 11500, 16500],
+    intro: 'A sparkling diamond floor! Sweets slide around the edges — watch how they tumble.',
+  },
+  { // 17 — donut ring
+    id: 17, name: 'The Great Donut', colors: 5, moves: 34,
+    ...shape([
+      '.#######.',
+      '#########',
+      '##.....##',
+      '#g.....g#',
+      '#g.....g#',
+      '##.....##',
+      '#ggggggg#',
+      '.#######.',
+    ]),
+    goal: { type: 'goo' },
+    stars: [5200, 8600, 13000],
+    intro: 'Shtus dripped all around the giant donut! Sweep the whole ring clean.',
+  },
+  { // 18 — hourglass
+    id: 18, name: 'Taffy Hourglass', colors: 6, moves: 36,
+    ...shape([
+      '#########',
+      '.#######.',
+      '..#####..',
+      '...###...',
+      '....#....',
+      '...###...',
+      '..#####..',
+      '.#######.',
+      '#########',
+    ]),
+    goal: { type: 'machine', collect: { 1: 26, 3: 26, 5: 22 } }, machine: MACHINES[4],
+    stars: [6700, 11000, 16500],
+    intro: 'Klutz jammed the taffy hourglass! Everything funnels through the middle — plan around the pinch.',
+  },
+  { // 19 — plus / chute
+    id: 19, name: 'The Big Chute', colors: 5, moves: 42,
+    ...shape([
+      '...###...',
+      '...###...',
+      '...###...',
+      '#########',
+      '#########',
+      '#########',
+      '...###...',
+      '...###...',
+      '...###...',
+    ]),
+    goal: { type: 'pushka' }, pushkas: { total: 3, concurrent: 2 },
+    stars: [5500, 9000, 13500],
+    intro: 'Pushkas ride the big chute! Guide them down the center — the side shelves are short-drop shortcuts.',
+  },
+  { // 20 — heart
+    id: 20, name: 'Heart of the Factory', colors: 6, moves: 38,
+    ...shape([
+      '.##...##.',
+      '#########',
+      '#ggggggg#',
+      '#ggggggg#',
+      '.#######.',
+      '..#####..',
+      '...###...',
+      '....#....',
+    ]),
+    goal: { type: 'goo' },
+    stars: [6200, 10200, 15400],
+    intro: 'The factory has a big sweet heart — but shtus got all over it. Polish it until it shines!',
+  },
+  { // 21 — staircase
+    id: 21, name: 'The Gumdrop Stairs', colors: 6, moves: 34,
+    ...shape([
+      '####.....',
+      '#####....',
+      '######...',
+      '.######..',
+      '..######.',
+      '...######',
+      '....#####',
+      '.....####',
+    ]),
+    goal: { type: 'score', score: 9500 }, stars: [9500, 14500, 20500],
+    intro: 'Up the gumdrop stairs! Sweets cascade down the steps in surprising ways.',
+  },
+  { // 22 — twin towers
+    id: 22, name: 'Kvetchy Returns', colors: 6, moves: 40,
+    ...shape([
+      '###...###',
+      '###...###',
+      '###...###',
+      '###j.j###',
+      '#########',
+      '#########',
+      '###j.j###',
+      '###...###',
+      '###...###',
+    ]),
+    goal: { type: 'machine', collect: { 0: 28, 2: 28, 4: 24 } }, machine: MACHINES[0],
+    stars: [7200, 11800, 17800],
+    intro: "Kvetchy's back — and hiding between the twin towers! Only the bridge connects them.",
+  },
+  { // 23 — zigzag river
+    id: 23, name: 'Zigzag River', colors: 6, moves: 46,
+    ...shape([
+      '#####....',
+      '#GGGG....',
+      '.#####...',
+      '..#GGG#..',
+      '...#####.',
+      '....#GGG#',
+      '....#####',
+      '...#####.',
+      '..#####..',
+    ]),
+    goal: { type: 'goo' },
+    stars: [8000, 13200, 19800],
+    intro: 'Thick shtus is flowing down the zigzag river! Scrub every bend — twice.',
+  },
+  { // 24 — grand finale diamond
+    id: 24, name: 'The Machine Convention', colors: 6, moves: 52,
+    ...shape([
+      '..#####..',
+      '.#######.',
+      '#########',
+      '###GGG###',
+      '#j#GGG#j#',
+      '###GGG###',
+      '#########',
+      '.#######.',
+      '..#####..',
+    ]),
+    goal: { type: 'machine', collect: { 0: 32, 1: 32, 4: 28, 5: 28 } }, machine: MACHINES[1],
+    stars: [11000, 18000, 26000],
+    intro: 'Every machine sent its kvetchiest nonsense to the big convention. Fill the hall with sweetness and send them all to sleep!',
   },
 ];
 

@@ -526,15 +526,28 @@ export class Board {
         }
       }
       if (moved) continue;
-      // spawn at exposed top cells
+      // spawn at exposed top cells, plus "vents": segment tops under a hole
+      // that no diagonal slip could ever feed (e.g. under a donut's hole)
       for (let x = 0; x < this.cols; x++) {
         let topY = 0;
         while (topY < this.rows && (this.at(x, topY).hole || this.at(x, topY).junk > 0)) topY++;
         if (topY >= this.rows) continue;
-        const cell = this.at(x, topY);
-        if (cell.piece) continue;
+        let spawnY = -1;
+        for (let y = topY; y < this.rows; y++) {
+          const c = this.at(x, y);
+          if (c.hole || c.junk > 0 || c.piece) continue;
+          if (y === topY) { spawnY = y; break; }
+          if (!this.at(x, y - 1)?.hole) continue;
+          const fedL = this.at(x - 1, y - 1) && !this.at(x - 1, y - 1).hole;
+          const fedR = this.at(x + 1, y - 1) && !this.at(x + 1, y - 1).hole;
+          if (!fedL && !fedR) { spawnY = y; break; }
+        }
+        if (spawnY < 0) continue;
+        const isColumnTop = spawnY === topY;
+        const cell = this.at(x, spawnY);
         let piece;
-        if (wantPushka && this.pushkasSpawned - this.pushkasDone < (this.level.pushkas.concurrent ?? 2) &&
+        if (isColumnTop && wantPushka &&
+            this.pushkasSpawned - this.pushkasDone < (this.level.pushkas.concurrent ?? 2) &&
             this.pushkasSpawned < this.level.pushkas.total && this.rng() < 0.5) {
           piece = { color: -1, special: null, pushka: true };
           this.pushkasSpawned++;
@@ -544,8 +557,8 @@ export class Board {
         cell.piece = piece;
         // live references (not copies): defuseCascades may recolor a fresh
         // spawn before the renderer builds its visual from this event
-        spawns.push({ x, y: topY, piece });
-        events.push({ t: 'spawn', x, y: topY, piece });
+        spawns.push({ x, y: spawnY, piece });
+        events.push({ t: 'spawn', x, y: spawnY, piece });
         moved = true;
       }
       // pushka exit at bottom row of its column

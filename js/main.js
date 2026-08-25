@@ -13,10 +13,16 @@ let currentLevel = null;
 
 /* Node positions as % of the map image, bottom (level 1) to top (15).
    Tuned to the painted winding path in assets/bg-map.webp. */
+/* The map world stacks two copies of the art (second mirrored) like Candy
+   Crush episodes: levels 1-15 on the lower stretch, 16-24 on the upper. */
 const MAP_NODES = [
-  [48, 95], [58, 90], [66, 85], [69, 79.5], [62, 74.5],
-  [52, 70], [43, 65.5], [39.5, 61], [39, 56.5], [42, 52],
-  [48, 47.5], [55, 43.5], [53, 39.5], [48, 35.5], [46.5, 30.5],
+  // lower stretch (world y = 50..100)
+  [48, 97.5], [58, 95], [66, 92.5], [69, 89.8], [62, 87.3],
+  [52, 85], [43, 82.8], [39.5, 80.5], [39, 78.3], [42, 76],
+  [48, 73.8], [55, 71.8], [53, 69.8], [48, 67.8], [46.5, 65.3],
+  // upper stretch, mirrored art (world y = 0..50)
+  [52, 47.5], [34, 42.5], [38, 37.3], [57, 32.8], [61, 28.3],
+  [52, 23.8], [47, 19.8], [53.5, 15.3], [49.5, 11.8],
 ];
 
 /* ---------------- screens ---------------- */
@@ -236,6 +242,7 @@ async function boot() {
   $('title-bg').src = img('bgTitle').src;
   $('title-logo').src = img('logo').src;
   $('map-bg').src = img('bgMap').src;
+  $('map-bg2').src = img('bgMap').src;
   $('map-logo').src = img('logo').src;
   $('game-bg').src = img('bgGame').src;
   $('loader').remove();
