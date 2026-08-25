@@ -461,6 +461,7 @@ export class Board {
 
     // gravity + spawn
     const { falls, spawns, pushkaOut, events } = this.settle();
+    this.defuseCascades(cascade);
     if (events.length) {
       phases.push({ type: 'fall', falls, spawns, pushkaOut, events, score: this.score });
     }
@@ -483,6 +484,8 @@ export class Board {
      piece identity correctly (a spawn can reuse a cell a fall vacated). */
   settle() {
     const falls = [], spawns = [], pushkaOut = [], events = [];
+    // only this settle's spawns count as "fresh" for cascade defusing
+    for (const row of this.cells) for (const c of row) if (c.piece) delete c.piece.fresh;
     const wantPushka = this.level.pushkas &&
       this.pushkasSpawned < this.level.pushkas.total;
 
@@ -536,11 +539,13 @@ export class Board {
           piece = { color: -1, special: null, pushka: true };
           this.pushkasSpawned++;
         } else {
-          piece = { color: this.randColor(), special: null };
+          piece = { color: this.randColor(), special: null, fresh: true };
         }
         cell.piece = piece;
-        spawns.push({ x, y: topY, piece: { ...piece } });
-        events.push({ t: 'spawn', x, y: topY, piece: { ...piece } });
+        // live references (not copies): defuseCascades may recolor a fresh
+        // spawn before the renderer builds its visual from this event
+        spawns.push({ x, y: topY, piece });
+        events.push({ t: 'spawn', x, y: topY, piece });
         moved = true;
       }
       // pushka exit at bottom row of its column
@@ -560,6 +565,55 @@ export class Board {
       }
     }
     return { falls, spawns, pushkaOut, events };
+  }
+
+  /* Cascade damper: chains come from random refills matching by luck.
+     After each settle, runs that exist only because of freshly spawned
+     candies get (probabilistically, harder with depth) one fresh candy
+     recolored to a safe color before the player ever sees it. Runs formed
+     purely by surviving candies sliding together are never touched, and
+     neither is anything the player matched deliberately. */
+  defuseCascades(cascade) {
+    const runs = this.findRuns();
+    if (!runs.length) return;
+    // gentle on the first echo, near-certain past three deep
+    const p = cascade === 1 ? 0.4 : cascade === 2 ? 0.65 : cascade === 3 ? 0.9 : 0.98;
+    for (const r of runs) {
+      const fresh = [];
+      for (let i = 0; i < r.len; i++) {
+        const x = r.dir === 'h' ? r.x + i : r.x;
+        const y = r.dir === 'h' ? r.y : r.y + i;
+        if (this.at(x, y).piece?.fresh) fresh.push({ x, y });
+      }
+      if (!fresh.length || this.rng() >= p) continue;
+      const pick = fresh[Math.floor(this.rng() * fresh.length)];
+      const safe = this.safeColorAt(pick.x, pick.y);
+      if (safe != null) this.at(pick.x, pick.y).piece.color = safe;
+    }
+  }
+
+  /* A color that forms no run of 3 through (x,y), or null if none exists. */
+  safeColorAt(x, y) {
+    const order = [...Array(this.colorCount).keys()];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(this.rng() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    const sameRun = (c, dx, dy) => {
+      let n = 0;
+      let xx = x + dx, yy = y + dy;
+      while (this.playable(xx, yy) && this.at(xx, yy).piece &&
+             !this.at(xx, yy).piece.pushka && this.at(xx, yy).piece.color === c) {
+        n++; xx += dx; yy += dy;
+      }
+      return n;
+    };
+    for (const c of order) {
+      const h = 1 + sameRun(c, -1, 0) + sameRun(c, 1, 0);
+      const v = 1 + sameRun(c, 0, -1) + sameRun(c, 0, 1);
+      if (h < 3 && v < 3) return c;
+    }
+    return null;
   }
 
   /* Gratitude burst: the player taps the full TYH meter. Joyful, generous:
