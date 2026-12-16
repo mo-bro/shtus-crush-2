@@ -95,3 +95,10 @@ No Shtus video used as style reference live in `refs/sb/`.
 
 Encouraging copy and the Hebrew word צדקה need a qualified human read before
 public release. No brachos/halacha content is present by design.
+
+## Source and deployment
+
+- Source of truth: GitHub repository [mo-bro/shtus-crush-2](https://github.com/mo-bro/shtus-crush-2), branch `main`.
+- Live site: https://shtus-crush-2.vercel.app
+- Since 2026-12-16 the Vercel project `shtus-crush-2` is connected to that repository. **Pushing to `main` updates the live site.** Work on a branch for anything unfinished; each branch gets its own preview.
+- Commit and push instead of running `vercel deploy` from a local folder.
